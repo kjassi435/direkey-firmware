@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "models": ["d-key-7", "d-key-5"],
+  "rng_self_test": {
+    "rule": "two independent 32-byte hardware reads must differ and every byte path must be non-zero across the pair",
+    "fail_closed": true
+  },
+  "seed_conditioning": {
+    "hash": "sha256",
+    "inputs": ["hw_entropy", "se1_trng", "se2_trng", "user_entropy"],
+    "user_entropy_required": true
+  },
+  "psbt_review": {
+    "magic": "psbt\\xff",
+    "checks": ["length bounds", "input total", "output total", "fee", "change warning", "op_return warning"]
+  },
+  "signing_nonce": {
+    "scheme": "RFC 6979 deterministic",
+    "does_not_use_device_trng": true
+  }
+}
