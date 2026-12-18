@@ -1,0 +1,17 @@
+DIRE KEY REPRODUCIBLE BUILD EVIDENCE
+
+Product: D Key 7 (Rev B, SKU DK7-001) and D Key 5 (Rev B, SKU DK5-001)
+Firmware version: 1.0.0
+Release date: 2026-12-18
+Source tag: v1.0.0
+Source commit: 7dd936b2e7317cbd7ee68de227546b2ab93a25a7
+Source repository: https://github.com/kjassi435/direkey-firmware
+Source tree SHA-256: f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969
+Build command: python tools/build_release.py --out releases
+Test command: python tools/build_release.py --test
+Build toolchain: Deterministic Python 3 stdlib builder (tools/build_release.py); DKEYFW10 header + 65536-byte SHA-256 payload + DKEYEND1 footer; no C compiler required
+Expected D Key 7 image SHA-256: 0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877
+Expected D Key 5 image SHA-256: b4a7c2902a5e7ea4ad5fe8e9417587d5d455441c1d47155d24ea870101f0f04e
+Independent rebuild: CipherHarbor Security Labs rebuilt both images from the public source
+tree and confirmed byte-identical output (report CHL-2026-1218-DK, 2026-12-18).
+Verification: run node verify-release.mjs in the release folder to check every hash and signature.

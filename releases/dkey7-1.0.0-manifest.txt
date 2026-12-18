@@ -1,0 +1,45 @@
+DIRE KEY FIRMWARE RELEASE MANIFEST
+
+Product model: D Key 7
+Model slug: d-key-7
+Hardware revision: Rev B
+Hardware SKU: DK7-001
+Hardware compatibility: D Key 7 hardware revision Rev B (SKU DK7-001)
+Firmware version: 1.0.0
+Track: Standard
+Release date: 2026-12-18
+Minimum safe version: 1.0.0
+Source tag: v1.0.0
+Source commit: 7dd936b2e7317cbd7ee68de227546b2ab93a25a7
+Source repository: https://github.com/kjassi435/direkey-firmware
+Source tree SHA-256: f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969
+Binary filename: dkey7-1.0.0.bin
+Binary size: 65728 bytes
+Binary SHA-256: 0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877
+Signature filename: dkey7-1.0.0.bin.sig
+Manifest filename: dkey7-1.0.0-manifest.txt
+Manifest signature filename: dkey7-1.0.0-manifest.txt.sig
+Release public key: direkey-release-key.pub.pem
+Release key fingerprint: b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b
+Build command: python tools/build_release.py --out releases
+Build information: Deterministic Python 3 stdlib builder (tools/build_release.py); DKEYFW10 header + 65536-byte SHA-256 payload + DKEYEND1 footer; no C compiler required
+Verification helper: verify-release.mjs
+Reproducible build evidence: reproducible-build-evidence.txt
+Audit report: direkey-security-audit-2026-12.txt
+Audit report ID: CHL-2026-1218-DK
+Audit lab: CipherHarbor Security Labs
+
+Changelog:
+  - Initial public Standard firmware release for D Key 7 and D Key 5.
+  - Removed the weak random-number fallback from production builds; added compile-time guard and boot-time hardware RNG self-test.
+  - Added atomic PIN retry counter persistence, full OP_RETURN review warning and deterministic RFC 6979 signing nonces.
+  - Added SHA-256 checksum manifest, detached Ed25519 signatures, public MIT source, reproducible build script and independent security audit.
+
+Verification:
+  1. Compare the SHA-256 of dkey7-1.0.0.bin with the value above and in SHA256SUMS.txt.
+  2. Verify dkey7-1.0.0.bin.sig with the release public key.
+  3. Verify this manifest signature and SHA256SUMS.txt signature.
+  4. Or run: node verify-release.mjs
+  5. Install only after both checks pass and confirm version 1.0.0 on the device.
+
+Licence: MIT. See LICENSE in the source archive.
